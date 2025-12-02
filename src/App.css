@@ -1,38 +1,138 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* General */
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0d1117, #1a1f25);
+  font-family: "Poppins", sans-serif;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Container */
+.main-container {
+  text-align: center;
+  padding: 30px;
 }
 
-@keyframes App-logo-spin {
+/* Title */
+.heading {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00eaff, #4db5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 30px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Search Box */
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.search-input {
+  width: 320px;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  color: white;
+}
+
+.search-button {
+  padding: 14px 24px;
+  background: linear-gradient(90deg, #00eaff, #4db5ff);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  color: #0d1117;
+}
+
+.search-button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #4db5ff, #00eaff);
+}
+
+/* Loader */
+.loader {
+  border: 5px solid rgba(255, 255, 255, 0.2);
+  border-top: 5px solid #00eaff;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  margin: 25px auto;
+  animation: spin 0.9s linear infinite;
+}
+
+/* Movie Grid */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 25px;
+  padding: 20px;
+}
+
+/* Movie Card */
+.movie-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 12px;
+  backdrop-filter: blur(6px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 234, 255, 0.05);
+}
+
+.movie-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 234, 255, 0.3);
+}
+
+/* Poster */
+.poster {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* Movie Info */
+.movie-title {
+  font-size: 19px;
+  margin: 10px 0 4px 0;
+  font-weight: 600;
+}
+
+.year {
+  color: #b5b5b5;
+}
+
+/* No results text */
+.no-results {
+  margin-top: 30px;
+  color: #ff8888;
+  font-size: 22px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Animations */
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(10px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0px);
   }
 }
